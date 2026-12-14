@@ -446,6 +446,8 @@ Fáze 3 (síť) a 4 (expedice) z původního plánu se nemění a jdou až potom
 
 Plán s nimi počítá takhle; změna kteréhokoli je levná před M1, drahá po M3.
 
+**Potvrzeno Olinem 2026-12-14** (body 1–4; bod 8 rozhodl pilot M3b ve prospěch videa Wan, 3D ověří M4).
+
 1. **28 mutantů = každý rod s každým.** Víc figurek = víc 3D práce; méně by znamenalo vyřadit karty z balíčku.
 2. **Mutace je žolík**, ne díl s vlastním tvarem. Jinak by každá potřebovala vlastní figurky.
 3. **Odmítnutá karta se vrací do ruky** bez trestu.
