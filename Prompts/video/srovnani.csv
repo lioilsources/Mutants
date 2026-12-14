@@ -1,0 +1,65 @@
+config,mutant,clip,seed,identita,smycka,pohyb_ok,hrackovost,kamera,citelnost,soucet,pouzitelny,sec,note
+ltx-distilled,drakobot,assemble,1,0,,0,0,0,0,0,0,18,
+ltx-distilled,drakobot,assemble,2,0,,0,0,0,0,0,0,16,
+ltx-distilled,drakobot,idle,1,2,2,2,2,2,2,12,1,22,
+ltx-distilled,drakobot,idle,2,0,0,0,0,0,0,0,0,20,
+ltx-distilled,drakobot,show_back,1,0,0,0,0,0,0,0,0,18,
+ltx-distilled,drakobot,show_back,2,2,2,2,2,2,2,12,1,16,"180 a zpet, ne 360"
+ltx-distilled,drakobot,show_extra,1,0,0,0,0,0,0,0,0,17,
+ltx-distilled,drakobot,show_extra,2,2,2,0,2,2,2,10,1,16,"mava rukama, nemava kridly"
+ltx-distilled,drakobot,show_front,1,2,2,2,2,2,2,12,1,17,
+ltx-distilled,drakobot,show_front,2,2,2,2,2,2,2,12,1,16,
+ltx-distilled,drakobot,show_head,1,2,2,2,2,2,2,12,1,18,
+ltx-distilled,drakobot,show_head,2,2,2,2,2,2,2,12,1,16,
+ltx-distilled,drakobot,show_tail,1,2,2,2,2,2,2,12,1,17,"hybou se rohy, zakloni hlavu"
+ltx-distilled,drakobot,show_tail,2,0,0,0,0,0,0,0,0,16,
+ltx-distilled,drakobot,show_torso,1,2,2,2,2,2,2,12,1,18,
+ltx-distilled,drakobot,show_torso,2,0,0,0,0,0,0,0,0,16,
+ltx-distilled,zralomedved,assemble,1,0,,0,0,0,0,0,0,18,
+ltx-distilled,zralomedved,assemble,2,0,,0,0,0,0,0,0,16,
+ltx-distilled,zralomedved,idle,1,2,2,0,2,2,2,10,1,42,"zakloni hlavu, nedycha"
+ltx-distilled,zralomedved,idle,2,0,0,0,0,0,0,0,0,20,
+ltx-distilled,zralomedved,show_back,1,2,2,1,2,2,2,11,1,17,"nohy se nehybou, jen vyskoci"
+ltx-distilled,zralomedved,show_back,2,2,2,2,2,2,2,12,1,16,
+ltx-distilled,zralomedved,show_extra,1,0,0,0,0,0,0,0,0,17,uprostred ztraci identitu
+ltx-distilled,zralomedved,show_extra,2,2,2,0,2,2,2,10,1,16,cela figurka se otaci
+ltx-distilled,zralomedved,show_front,1,2,2,2,2,2,2,12,1,18,
+ltx-distilled,zralomedved,show_front,2,2,2,2,2,2,2,12,1,16,
+ltx-distilled,zralomedved,show_head,1,0,0,0,0,0,0,0,0,17,
+ltx-distilled,zralomedved,show_head,2,2,2,2,2,2,2,12,1,16,
+ltx-distilled,zralomedved,show_tail,1,0,0,0,0,0,0,0,0,17,
+ltx-distilled,zralomedved,show_tail,2,0,0,0,0,0,0,0,0,16,
+ltx-distilled,zralomedved,show_torso,1,2,2,2,2,2,2,12,1,17,
+ltx-distilled,zralomedved,show_torso,2,2,2,2,2,2,2,12,1,16,
+wan-lightning,drakobot,assemble,1,2,,2,2,2,2,10,1,42,
+wan-lightning,drakobot,assemble,2,2,,2,2,2,2,10,1,38,
+wan-lightning,drakobot,idle,1,0,0,0,0,0,0,0,0,60,
+wan-lightning,drakobot,idle,2,2,2,2,2,2,2,12,1,56,
+wan-lightning,drakobot,show_back,1,2,2,2,2,2,2,12,1,42,
+wan-lightning,drakobot,show_back,2,2,2,2,2,2,2,12,1,38,otocka 90
+wan-lightning,drakobot,show_extra,1,2,2,2,2,2,2,12,1,42,
+wan-lightning,drakobot,show_extra,2,2,2,2,2,2,2,12,1,38,
+wan-lightning,drakobot,show_front,1,2,2,2,2,2,2,12,1,42,mava rukama a kridly
+wan-lightning,drakobot,show_front,2,2,2,2,2,2,2,12,1,38,"mava rukama, kazdou jinak"
+wan-lightning,drakobot,show_head,1,2,2,0,2,2,2,10,1,42,"kouri z nosu, ne z pusy"
+wan-lightning,drakobot,show_head,2,2,2,0,2,2,2,10,1,38,nekouri se od tlamy
+wan-lightning,drakobot,show_tail,1,2,2,2,2,2,2,12,1,41,
+wan-lightning,drakobot,show_tail,2,2,2,0,2,2,0,8,1,38,
+wan-lightning,drakobot,show_torso,1,2,2,2,2,2,2,12,1,42,"spina ruce, pancir se neotevre"
+wan-lightning,drakobot,show_torso,2,2,2,1,2,2,2,11,1,38,"spina ruce, krunyr se neotevre"
+wan-lightning,zralomedved,assemble,1,2,,2,2,2,2,10,1,54,
+wan-lightning,zralomedved,assemble,2,2,,2,2,2,2,10,1,38,
+wan-lightning,zralomedved,idle,1,0,0,0,0,0,0,0,0,74,
+wan-lightning,zralomedved,idle,2,2,2,2,2,2,2,12,1,56,jako by se chechtal
+wan-lightning,zralomedved,show_back,1,2,2,2,2,2,2,12,1,42,
+wan-lightning,zralomedved,show_back,2,2,2,2,2,2,2,12,1,38,
+wan-lightning,zralomedved,show_extra,1,2,2,2,2,2,2,12,1,42,
+wan-lightning,zralomedved,show_extra,2,2,2,2,2,2,2,12,1,38,mava ocasem
+wan-lightning,zralomedved,show_front,1,2,2,2,2,2,2,12,1,42,nevypada na tleskani
+wan-lightning,zralomedved,show_front,2,2,2,2,2,2,2,12,1,38,
+wan-lightning,zralomedved,show_head,1,2,2,2,2,2,2,12,1,42,
+wan-lightning,zralomedved,show_head,2,2,2,2,2,2,2,12,1,38,
+wan-lightning,zralomedved,show_tail,1,2,2,2,2,2,2,12,1,41,
+wan-lightning,zralomedved,show_tail,2,2,2,2,2,2,2,12,1,38,
+wan-lightning,zralomedved,show_torso,1,2,2,2,2,2,2,12,1,42,"bricho se nehybe, smeje se"
+wan-lightning,zralomedved,show_torso,2,2,2,2,2,2,2,12,1,38,
