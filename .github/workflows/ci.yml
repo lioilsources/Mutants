@@ -83,7 +83,8 @@ jobs:
 
   build-ios-debug:
     name: iOS Debug Build (Simulator)
-    runs-on: macos-15
+    # Deviation from golden: video_player_avfoundation needs the Xcode 26 toolchain.
+    runs-on: macos-26
     needs: test
 
     steps:
