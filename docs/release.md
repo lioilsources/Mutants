@@ -32,7 +32,7 @@ Tag a vydání verze řeší skill `release-flutter`.
    do `Distribution/Android/Mutants/`.
 6. **Google Play:** app `com.ol1n.mutant` ve firemním účtu – až bude první verze pro obchod.
 7. **GitHub secrets:** spustí Olin jedním příkazem za všechny appky
-   (`scripts/setup-gh-secrets.sh --repo lioilsources/Mutants --app Mutants` v kitu Distribution).
+   (`scripts/setup-gh-secrets.sh --repo lioilsources/Mutants --app Mutants --bundle-id com.ol1n.mutant`; bez `--bundle-id` skript hledá `com.ol1n.Mutants` v kitu Distribution).
    Nastaví podpis iOS, ASC API klíč, Android keystore a Firebase.
 
 Potom stačí tag `v0.1.0` (nebo `workflow_dispatch`) a build se objeví v TestFlightu.
