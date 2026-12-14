@@ -5,7 +5,7 @@ abstract final class LaunchOptions {
   static const demo = bool.fromEnvironment('MUTANT_DEMO');
 
   /// Start screen: `setup` (default), `table`, `debug`, `bestiary`
-  /// (= `collection`) or `gallery`.
+  /// (= `collection`), `gallery` or `models` (M4 3D spike).
   static const screen = String.fromEnvironment('MUTANT_SCREEN');
 
   /// Game clock multiplier.

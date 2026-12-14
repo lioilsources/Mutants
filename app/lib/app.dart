@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mutant_core/mutant_core.dart';
 
 import 'debug/gallery_screen.dart';
+import 'debug/model_screen.dart';
 import 'host/seat.dart';
 import 'launch_options.dart';
 import 'services/bestiary_store.dart';
@@ -30,6 +31,7 @@ class MutantApp extends StatelessWidget {
           engine: engine,
         ),
         'gallery' => GalleryScreen(engine: engine),
+        'models' => const ModelScreen(),
         'bestiary' ||
         'collection' => CollectionScreen(store: store, engine: engine),
         _ when LaunchOptions.demo || screen == 'table' || screen == 'debug' =>

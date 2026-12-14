@@ -70,6 +70,18 @@ repa; skript odstraní pozadí, ořízne, uloží webp a doplní adresáře do `
 Co chybí, nahradí zástupce – stav ukazuje galerie v DebugPanelu.
 Scénář „expedice krok 5 z 5" čeká na expedice (Fáze 4).
 
+## 3D figurky (M4 spike)
+
+Renderer: **flutter_scene 0.24** (Flutter GPU, čistý Dart, strom nodů pro díly a klouby).
+Flutter GPU je zapnutý v `Info.plist` (iOS, macOS) a v `AndroidManifest.xml`.
+GLB leží v `assets/figures/<id>/model/figure.glb`; build hook (`hook/build.dart`) ho při buildu převede
+do `flutter_scene_generated/` (negitované). Ukázka: DebugPanel → „3D figurky“, nebo
+`--dart-define=MUTANT_SCREEN=models`.
+
+Měření 2026-12-14 (macOS release, M-series): 2 figurky (~21k trojúhelníků, textura 1024) naráz 60 fps,
+nejhorší snímek 16,8 ms. Velikost: engine ~5 MB assetů, jedna figurka ~3,3 MB po převodu (GLB 1,9 MB).
+iOS a Android zatím neměřeno.
+
 ## Zatím chybí
 
 - Animace jsou základní: dosednutí karty do slotu, žádný let karty; pohyby figurky jsou zatím
