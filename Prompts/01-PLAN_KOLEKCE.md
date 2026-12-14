@@ -420,7 +420,9 @@ Každý milník = samostatný commit(y), zelené `dart test`, `dart analyze`, `f
 - Hotovo, když: každá karta a každý mutant má obrázek a hra nikde neukazuje zástupnou dlaždici.
 
 **M3b – Video pilot** (člověk generuje a boduje, Opus zapojuje)
-- [ ] 2 figurky × 8 klipů ve Wan i LTX podle `03-WAN_LTX_ANIMACE.md`, vyplněný `Prompts/video/srovnani.csv`
+- [x] 2 figurky × 8 klipů ve Wan i LTX podle `03-WAN_LTX_ANIMACE.md`, vyplněný `Prompts/video/srovnani.csv`
+  – vítěz Wan 2.2 + Lightning: 30/32 použitelných, průměr 11,0/12, ~46 s GPU na použitelný klip
+  (LTX-2: 18/32, 6,8/12, ~32 s; o víc než bod horší, skládání 0/4)
 - [x] `pack_clips.py`, `ClipFigure`
 - Hotovo, když: je vybraná konfigurace se změřenou cenou použitelného klipu a obě pilotní figurky
   předvádějí pohyby v revealu z klipů.

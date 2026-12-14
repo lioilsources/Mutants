@@ -53,6 +53,7 @@ class FigureView extends StatelessWidget {
     this.controller,
     this.size = 240,
     this.sealElement,
+    this.startWith,
   });
 
   final MutantDef mutant;
@@ -61,6 +62,9 @@ class FigureView extends StatelessWidget {
   final FigureController? controller;
   final double size;
   final ElementType? sealElement;
+
+  /// Clip a video figure plays once before idling, e.g. `assemble`.
+  final String? startWith;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +86,7 @@ class FigureView extends StatelessWidget {
         mutantId: mutant.id,
         size: size,
         controller: controller,
+        startWith: startWith,
         fallback: figure,
       );
     }

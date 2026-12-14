@@ -199,6 +199,7 @@ class _RevealOverlayState extends State<RevealOverlay>
       look: look,
       controller: _figure,
       size: size,
+      startWith: 'assemble',
     );
     figure = AnimatedBuilder(
       animation: _clock,
