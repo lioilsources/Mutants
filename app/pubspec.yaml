@@ -57,6 +57,32 @@ flutter:
     - assets/cards/
     - assets/figures/drakobot/clips/
     - assets/figures/zralomedved/clips/
+    - assets/figures/drakobotnice/clips/
+    - assets/figures/drakosaurus/clips/
+    - assets/figures/jelenobot/clips/
+    - assets/figures/jelenobrouk/clips/
+    - assets/figures/mouchopapousek/clips/
+    - assets/figures/pavoudrak/clips/
+    - assets/figures/pavoukobotnice/clips/
+    - assets/figures/prabrouk/clips/
+    - assets/figures/prachlupac/clips/
+    - assets/figures/pradrak/clips/
+    - assets/figures/prajester/clips/
+    - assets/figures/praptak/clips/
+    - assets/figures/prarobot/clips/
+    - assets/figures/prazralok/clips/
+    - assets/figures/rexozelva/clips/
+    - assets/figures/robobrouk/clips/
+    - assets/figures/robosaurus/clips/
+    - assets/figures/robotucnak/clips/
+    - assets/figures/sovodrak/clips/
+    - assets/figures/sovomedved/clips/
+    - assets/figures/sovosaurus/clips/
+    - assets/figures/tricebrouk/clips/
+    - assets/figures/tricemedved/clips/
+    - assets/figures/vlkodrak/clips/
+    - assets/figures/zralobot/clips/
+    - assets/figures/zralotucnak/clips/
     - flutter_scene_generated/
     - path: flutter_scene_generated/metal_ios/
       platforms:
