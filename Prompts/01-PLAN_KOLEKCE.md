@@ -429,7 +429,8 @@ Každý milník = samostatný commit(y), zelené `dart test`, `dart analyze`, `f
 
 **M4 – 3D pilot** (rozhodovací bod)
 - [ ] 2 figurky celou cestou §6.3 (`zralomedved`, `drakobot`)
-- [ ] `build_figure.py`, `validate_glb`, 6 základních pohybů
+- [x] `build_figure.py`, `validate_glb`, 6 základních pohybů (pohyby v kódu `figure_moves.dart`, ne
+  v Blenderu; postup v `app/README.md`)
 - [x] spike rendererů §6.4, `GlbFigure`: flutter_scene, 60 fps na macOS, iOS simulátoru i Android emulátoru, čísla v `app/README.md`
 - Hotovo, když: obě figurky běží v revealu na iOS, Androidu i macOS a je změřeno, kolik práce stojí
   jedna figurka. **Tady se rozhodne** mezi videem (M3b) a 3D: zůstat u klipů, převést všech 28 do 3D,
