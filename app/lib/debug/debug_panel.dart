@@ -8,6 +8,7 @@ import '../host/seat.dart';
 import '../theme.dart';
 import '../ui/labels.dart';
 import 'gallery_screen.dart';
+import 'model_screen.dart';
 import 'scenarios.dart';
 
 /// Puppet-mode DebugPanel (PLAN §6.2), opened from the table's tune button.
@@ -304,6 +305,14 @@ class _DebugPanelState extends State<DebugPanel> {
                     ),
                   ),
                   child: const Text('Galerie karet a figurek'),
+                ),
+                FilledButton.tonal(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ModelScreen(),
+                    ),
+                  ),
+                  child: const Text('3D figurky (M4 pilot)'),
                 ),
                 const _Section('Scénáře'),
                 for (final scenario in scenarios.where(
