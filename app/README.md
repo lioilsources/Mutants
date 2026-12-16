@@ -80,7 +80,11 @@ do `flutter_scene_generated/` (negitované). Ukázka: DebugPanel → „3D figur
 
 Měření 2026-12-14 (macOS release, M-series): 2 figurky (~21k trojúhelníků, textura 1024) naráz 60 fps,
 nejhorší snímek 16,8 ms. Velikost: engine ~5 MB assetů, jedna figurka ~3,3 MB po převodu (GLB 1,9 MB).
-iOS a Android zatím neměřeno.
+Mobil 2026-12-16, debug buildy, takže čísla jsou jen orientační:
+- iOS simulátor (iPhone 17 Pro, Metal): 60 fps, nejhorší snímek 17,3 ms.
+- Android emulátor (Pixel 6, Impeller OpenGLES): 60 fps, nejhorší snímek 21,5 ms.
+- První snímek stojí 0,1–0,35 s na kompilaci shaderů. Do revealu proto patří `warmUp` v `SceneView`.
+- Na skutečném zařízení zatím neměřeno.
 
 ## Zatím chybí
 
