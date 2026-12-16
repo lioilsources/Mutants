@@ -1,0 +1,26 @@
+{
+  "_doc": "Part-to-slot mapping per figure for tools/build_figure.py. Parts are SAMPart3D nodes (part_NN) of <id>_<seed>_scale<scale>.glb. front = axis the figure faces in the source mesh. Paired slots (front, back, extra) are split into .L/.R by side.",
+  "zralomedved": {
+    "source": "zralomedved_s1_scale0.5.glb",
+    "front": "+X",
+    "slots": {
+      "torso": [13, 14, 15],
+      "head": [6, 7, 12, 21, 22],
+      "front": [8, 9, 10, 11, 19, 20],
+      "back": [4, 5, 16, 17, 18],
+      "tail": [0, 1, 2, 3]
+    }
+  },
+  "drakobot": {
+    "source": "drakobot_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [5],
+      "head": [9, 10, 11],
+      "front": [2, 4],
+      "back": [0, 3],
+      "tail": [6, 7],
+      "extra": [1, 8]
+    }
+  }
+}

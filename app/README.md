@@ -86,6 +86,26 @@ Mobil 2026-12-16, debug buildy, takže čísla jsou jen orientační:
 - První snímek stojí 0,1–0,35 s na kompilaci shaderů. Do revealu proto patří `warmUp` v `SceneView`.
 - Na skutečném zařízení zatím neměřeno.
 
+### Kloubová figurka (M4 pilot)
+
+Postup jedné figurky (PLAN-KOLEKCE §6.3):
+1. TRELLIS: hero obrázek → GLB, jedna síť s texturou.
+2. SAMPart3D (L40S): rozřezání na díly `part_NN` v několika měřítkách, náhledy `*_views.png`.
+3. `Prompts/3d/rig.json`: ručně přiřadit díly ke slotům (hlava, trup, přední, zadní, ocas, extra);
+   vybrat měřítko, ve kterém jsou končetiny oddělené. Na figurku to trvá ~10 min.
+4. `tools/build_figure.py <id> <složka dílů> app/assets/figures/<id>/model/figure.glb`: otočí čelem k +Z,
+   chodidla na y = 0, výška 1, uzly `Root > Torso > {Head, Front.L/R, Back.L/R, Tail, Extra.L/R}`
+   s počátkem v kloubu (střed švu s trupem). Párové sloty rozdělí na L/R podle strany, texturu uloží
+   jako JPEG.
+5. `tools/validate_glb.py figure.glb`: kontrola kontraktu §6.1.
+
+Nástroje potřebují Python s `trimesh numpy scipy pillow`, např. venv v `run/`.
+
+Pohyby nejsou zapečené klipy, ale kód (`lib/ui/figure/figure_moves.dart`). Jsou to rotace kolem kloubů,
+takže stejná sada jede na každé figurce. Odchylka od §6.3: místo Blenderu a `figure_actions.blend`,
+protože bez ručního riggingu není co zapékat. Pohyby: `idle`, `assemble`, `roar`, `puff`, `slash`,
+`hop`, `whip`, `flap`, `cheer`; neznámý pohyb spadne na základní pohyb slotu.
+
 ## Zatím chybí
 
 - Animace jsou základní: dosednutí karty do slotu, žádný let karty; pohyby figurky jsou zatím
