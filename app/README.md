@@ -91,13 +91,19 @@ Mobil 2026-12-16, debug buildy, takže čísla jsou jen orientační:
 Postup jedné figurky (PLAN-KOLEKCE §6.3):
 1. TRELLIS: hero obrázek → GLB, jedna síť s texturou.
 2. SAMPart3D (L40S): rozřezání na díly `part_NN` v několika měřítkách, náhledy `*_views.png`.
-3. `Prompts/3d/rig.json`: ručně přiřadit díly ke slotům (hlava, trup, přední, zadní, ocas, extra);
-   vybrat měřítko, ve kterém jsou končetiny oddělené. Na figurku to trvá ~10 min.
+3. `Prompts/3d/rig.json`: přiřadit díly ke slotům (hlava, trup, přední, zadní, ocas, extra);
+   vybrat měřítko, ve kterém jsou končetiny oddělené. Návrh dá `tools/suggest_rig.py <díly.glb> <čelo>`,
+   pak ho zkontrolovat proti `*_views.png` (křídla, ruce a ostny občas zamění). Na figurku ~5 min.
 4. `tools/build_figure.py <id> <složka dílů> app/assets/figures/<id>/model/figure.glb`: otočí čelem k +Z,
    chodidla na y = 0, výška 1, uzly `Root > Torso > {Head, Front.L/R, Back.L/R, Tail, Extra.L/R}`
    s počátkem v kloubu (střed švu s trupem). Párové sloty rozdělí na L/R podle strany, texturu uloží
    jako JPEG.
 5. `tools/validate_glb.py figure.glb`: kontrola kontraktu §6.1.
+
+Když figurka přesáhne 25k trojúhelníků, `tools/decimate_parts.py <díly.glb> <díly>_lite.glb`
+zmenší díly se zachováním UV a v `rig.json` se jako zdroj uvede `_lite`. Nástroj potřebuje
+`pymeshlab` (GPL, jen offline nástroj), který nemá balíčky pro každý Python; běží ze zvláštního venvu
+(Python 3.14, `pymeshlab trimesh pillow`).
 
 Nástroje potřebují Python s `trimesh numpy scipy pillow`, např. venv v `run/`.
 

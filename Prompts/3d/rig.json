@@ -81,5 +81,88 @@
       "tail": [2, 3],
       "extra": [0, 1]
     }
+  },
+  "pavoudrak": {
+    "source": "pavoudrak_s1_scale1.0.glb",
+    "front": "+X",
+    "slots": {
+      "torso": [7, 10],
+      "head": [4],
+      "front": [2, 3],
+      "back": [5, 11],
+      "tail": [6, 8, 9],
+      "extra": [0, 1]
+    }
+  },
+  "pavoukobotnice": {
+    "source": "pavoukobotnice_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [5, 14],
+      "head": [0],
+      "front": [3, 9],
+      "back": [6, 7, 10, 11, 12, 13],
+      "tail": [1, 2],
+      "extra": [4, 8]
+    }
+  },
+  "prabrouk": {
+    "source": "prabrouk_s1_scale1.0_lite.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [9],
+      "head": [0],
+      "front": [7, 8],
+      "back": [1, 2],
+      "tail": [10, 11],
+      "extra": [3, 4, 5, 6]
+    }
+  },
+  "prachlupac": {
+    "source": "prachlupac_s1_scale1.0.glb",
+    "front": "-Z",
+    "slots": {
+      "torso": [7, 9, 11],
+      "head": [0, 8],
+      "front": [4, 5, 6, 10],
+      "back": [2, 3],
+      "tail": [1]
+    }
+  },
+  "pradrak": {
+    "source": "pradrak_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [5],
+      "head": [3, 4],
+      "front": [6, 7],
+      "back": [8, 9],
+      "tail": [2],
+      "extra": [0, 1]
+    }
+  },
+  "prajester": {
+    "source": "prajester_s1_scale0.5.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [6, 9, 10, 15],
+      "head": [2, 3, 16],
+      "front": [4, 8],
+      "back": [11, 12, 13, 14],
+      "tail": [0, 1],
+      "extra": [5, 7]
+    }
+  },
+  "praptak": {
+    "source": "praptak_s1_scale0.5.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [13, 14],
+      "head": [5, 6, 15],
+      "front": [4, 12],
+      "back": [7, 8, 10, 11],
+      "tail": [0, 9],
+      "extra": [1, 2, 3]
+    }
   }
 }
