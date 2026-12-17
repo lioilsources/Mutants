@@ -14,7 +14,15 @@ import '../ui/figure/glb_figure.dart';
 class ModelScreen extends StatefulWidget {
   const ModelScreen({super.key});
 
-  static const models = ['zralomedved', 'drakobot'];
+  static const models = [
+    'zralomedved',
+    'drakobot',
+    'drakobotnice',
+    'drakosaurus',
+    'jelenobot',
+    'jelenobrouk',
+    'mouchopapousek',
+  ];
 
   static String modelPath(String mutantId) =>
       'assets/figures/$mutantId/model/figure.glb';
