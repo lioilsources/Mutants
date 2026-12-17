@@ -22,5 +22,64 @@
       "tail": [6, 7],
       "extra": [1, 8]
     }
+  },
+  "drakobotnice": {
+    "source": "drakobotnice_s1_scale0.5.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [0, 13],
+      "head": [2, 4, 10, 11],
+      "front": [3, 5, 6, 12, 14],
+      "back": [7, 8, 9, 15, 16],
+      "tail": [1]
+    }
+  },
+  "drakosaurus": {
+    "source": "drakosaurus_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [10],
+      "head": [7, 8],
+      "front": [4, 5],
+      "back": [2, 3],
+      "tail": [6, 9],
+      "extra": [0, 1]
+    }
+  },
+  "jelenobot": {
+    "source": "jelenobot_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [6, 8],
+      "head": [0],
+      "front": [1, 5],
+      "back": [3],
+      "tail": [7, 9],
+      "extra": [2, 4]
+    }
+  },
+  "jelenobrouk": {
+    "source": "jelenobrouk_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [8],
+      "head": [1, 4],
+      "front": [6, 7],
+      "back": [3, 5],
+      "tail": [9, 10],
+      "extra": [0, 2]
+    }
+  },
+  "mouchopapousek": {
+    "source": "mouchopapousek_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [13, 14, 15],
+      "head": [12],
+      "front": [6, 7, 10, 11],
+      "back": [4, 5, 8, 9],
+      "tail": [2, 3],
+      "extra": [0, 1]
+    }
   }
 }
