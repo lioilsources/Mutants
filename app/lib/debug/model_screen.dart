@@ -25,6 +25,7 @@ class ModelScreen extends StatefulWidget {
     'pavoudrak',
     'pavoukobotnice',
     'prachlupac',
+    'prabrouk',
     'pradrak',
     'prajester',
     'praptak',

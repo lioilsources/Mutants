@@ -107,7 +107,7 @@
     }
   },
   "prabrouk": {
-    "source": "prabrouk_s1_scale1.0.glb",
+    "source": "prabrouk_s1_scale1.0_lite.glb",
     "front": "+Z",
     "slots": {
       "torso": [9],
