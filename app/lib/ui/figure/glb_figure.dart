@@ -88,6 +88,28 @@ class _GlbFigureState extends State<GlbFigure> {
     _moveStart = null; // set on the next tick
   }
 
+  /// Frames the model's bounding sphere (so it never clips while spinning)
+  /// but shifts the view so the feet sit on the widget's bottom edge, like a
+  /// 2D standee standing on the reveal pedestal.
+  static PerspectiveCamera _standingCamera(vm.Vector3 halfExtents) {
+    const fov = 45 * vm.degrees2Radians;
+    final radius = math.max(halfExtents.length, 1e-4);
+    final distance = radius / math.sin(fov / 2);
+    final halfView = distance * math.tan(fov / 2);
+    // Lift the view so the bottom edge meets the feet, minus a small gap
+    // for the idle bob.
+    final lift = math.max(0.0, halfView - halfExtents.y - 0.02);
+    final centre = vm.Vector3(0, lift, 0);
+    final dir = vm.Vector3(0, 0.25, -1).normalized();
+    return PerspectiveCamera(
+      fovRadiansY: fov,
+      position: centre + dir * distance,
+      target: centre,
+      fovNear: math.max(distance - radius * 1.5, distance * 1e-3),
+      fovFar: distance + radius * 3,
+    );
+  }
+
   Future<void> _load() async {
     try {
       await Scene.initializeStaticResources();
@@ -109,14 +131,7 @@ class _GlbFigureState extends State<GlbFigure> {
         _pivot = pivot;
         _camera = bounds == null
             ? PerspectiveCamera()
-            : PerspectiveCamera.framing(
-                vm.Aabb3.centerAndHalfExtents(
-                  vm.Vector3.zero(),
-                  bounds.max - bounds.center,
-                ),
-                direction: vm.Vector3(0, 0.25, -1),
-                margin: 1.0,
-              );
+            : _standingCamera(bounds.max - bounds.center);
       });
     } catch (e) {
       if (mounted) setState(() => _error = e);
