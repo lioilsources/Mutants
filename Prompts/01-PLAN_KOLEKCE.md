@@ -439,7 +439,7 @@ Každý milník = samostatný commit(y), zelené `dart test`, `dart analyze`, `f
   reveal i sbírka 3D figurku místo videa. Stav: všech 28 `figure.glb` hotových a validních (13–24k
   trojúhelníků, 0,6–1 MB, dohromady ~20 MB). Ověřeno v ladicí obrazovce modelů na iOS simulátoru
   (piloty); reveal se 3D figurkou ve skutečné hře ještě projít na zařízení.
-- Cena jedné figurky: TRELLIS ~1–2 min a SAMPart3D ~25 min GPU na L40S, přiřazení dílů ke slotům
+- Cena jedné figurky: TRELLIS ~30 s a SAMPart3D ~24 min GPU na L40S (render ~40 s, trénink 22–25 min), přiřazení dílů ke slotům
   5–10 min (návrh `suggest_rig.py` + kontrola náhledů, ručně opraveno asi u poloviny), sestavení
   a validace vteřiny. Figurky nad 25k trojúhelníků projdou `decimate_parts.py` (2 z 28).
 
