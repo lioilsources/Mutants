@@ -175,6 +175,8 @@ class _GlbFigureState extends State<GlbFigure> {
           _scene,
           camera: _camera,
           onTick: _tick,
+          // Compile shaders before the first visible frame (0.1–0.35 s).
+          warmUp: true,
           errorBuilder: (context, error, retry) => widget.fallback,
         ),
       ),

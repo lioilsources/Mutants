@@ -201,18 +201,20 @@ class _RevealOverlayState extends State<RevealOverlay>
       size: size,
       startWith: 'assemble',
     );
+    // A 3D figure turns and takes drags itself; only scale and fade here.
+    final is3d = FigureView.uses3d(widget.mutant.id, _figure, look);
     figure = AnimatedBuilder(
       animation: _clock,
       child: figure,
       builder: (context, child) {
         var scale = 1.0;
-        var turn = _dragTurn;
+        var turn = is3d ? 0.0 : _dragTurn;
         var opacity = 1.0;
         if (_phase == RevealPhase.assemble) {
           final t = Curves.easeOutBack.transform(_clock.value);
           scale = 0.3 + 0.7 * t;
           opacity = _clock.value.clamp(0, 1);
-        } else if (_phase == RevealPhase.turn) {
+        } else if (_phase == RevealPhase.turn && !is3d) {
           turn = Curves.easeInOut.transform(_clock.value) * 2 * math.pi;
         }
         return Opacity(
@@ -228,7 +230,7 @@ class _RevealOverlayState extends State<RevealOverlay>
         );
       },
     );
-    if (_phase == RevealPhase.free) {
+    if (_phase == RevealPhase.free && !is3d) {
       figure = GestureDetector(
         onHorizontalDragUpdate: (d) =>
             setState(() => _dragTurn += d.delta.dx / size * math.pi),

@@ -6,6 +6,7 @@ import 'package:mutant_core/mutant_core.dart';
 import '../../services/game_assets.dart';
 import '../../theme.dart';
 import 'clip_figure.dart';
+import 'glb_figure.dart';
 
 enum FigureLook {
   /// Normal colours.
@@ -66,6 +67,18 @@ class FigureView extends StatelessWidget {
   /// Clip a video figure plays once before idling, e.g. `assemble`.
   final String? startWith;
 
+  /// Whether this figure renders in 3D: it has a jointed model and is big
+  /// enough to play with. The 3D figure turns itself, so callers skip their
+  /// own 2D turn for it.
+  static bool uses3d(
+    String mutantId,
+    FigureController? controller,
+    FigureLook look,
+  ) =>
+      controller != null &&
+      look != FigureLook.shadow &&
+      GameAssets.instance.art.model(mutantId) != null;
+
   @override
   Widget build(BuildContext context) {
     final art = GameAssets.instance.art;
@@ -84,6 +97,15 @@ class FigureView extends StatelessWidget {
         art.hasClips(mutant.id)) {
       figure = ClipFigure(
         mutantId: mutant.id,
+        size: size,
+        controller: controller,
+        startWith: startWith,
+        fallback: figure,
+      );
+    }
+    if (uses3d(mutant.id, controller, look)) {
+      figure = GlbFigure(
+        modelPath: art.model(mutant.id)!,
         size: size,
         controller: controller,
         startWith: startWith,

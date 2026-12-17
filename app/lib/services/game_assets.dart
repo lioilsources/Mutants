@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:mutant_core/mutant_core.dart';
 
@@ -12,7 +14,24 @@ class ArtIndex {
 
   static Future<ArtIndex> load(AssetBundle bundle) async {
     final manifest = await AssetManifest.loadFromAssetBundle(bundle);
-    return ArtIndex(manifest.listAssets());
+    return ArtIndex([...manifest.listAssets(), ...await _sceneSources(bundle)]);
+  }
+
+  /// GLB sources cooked by flutter_scene's build hook. The GLB itself is not
+  /// bundled, only its cooked scene, so its source path comes from the
+  /// hook's manifest.
+  static Future<List<String>> _sceneSources(AssetBundle bundle) async {
+    try {
+      final json = jsonDecode(
+        await bundle.loadString('flutter_scene_generated/manifest.json'),
+      );
+      return [
+        for (final e in json['entries'] as List)
+          if (e['family'] == 'scene') e['source'] as String,
+      ];
+    } catch (_) {
+      return const [];
+    }
   }
 
   String? _ifPresent(String path) => _assets.contains(path) ? path : null;
@@ -32,6 +51,10 @@ class ArtIndex {
   /// `show_<slot>`, `cheer`. Square H.264 on a grey backdrop.
   String? clip(String mutantId, String name) =>
       _ifPresent('assets/figures/$mutantId/clips/$name.mp4');
+
+  /// Jointed 3D figure (PLAN-KOLEKCE §6.1), loadable with `loadScene`.
+  String? model(String mutantId) =>
+      _ifPresent('assets/figures/$mutantId/model/figure.glb');
 
   /// A figure plays from clips once it has at least an idle loop.
   bool hasClips(String mutantId) => clip(mutantId, 'idle') != null;
