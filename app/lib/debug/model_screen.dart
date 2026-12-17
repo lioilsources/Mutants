@@ -15,7 +15,6 @@ class ModelScreen extends StatefulWidget {
   const ModelScreen({super.key});
 
   static const models = [
-    'zralomedved',
     'drakobot',
     'drakobotnice',
     'drakosaurus',
@@ -24,8 +23,8 @@ class ModelScreen extends StatefulWidget {
     'mouchopapousek',
     'pavoudrak',
     'pavoukobotnice',
-    'prachlupac',
     'prabrouk',
+    'prachlupac',
     'pradrak',
     'prajester',
     'praptak',
@@ -35,6 +34,15 @@ class ModelScreen extends StatefulWidget {
     'robobrouk',
     'robosaurus',
     'robotucnak',
+    'sovodrak',
+    'sovomedved',
+    'sovosaurus',
+    'tricebrouk',
+    'tricemedved',
+    'vlkodrak',
+    'zralobot',
+    'zralomedved',
+    'zralotucnak',
   ];
 
   static String modelPath(String mutantId) =>

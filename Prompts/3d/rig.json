@@ -231,5 +231,97 @@
       "tail": [0, 1],
       "extra": [6, 7, 8]
     }
+  },
+  "sovodrak": {
+    "source": "sovodrak_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [4],
+      "head": [0],
+      "front": [1, 2],
+      "back": [3, 5],
+      "tail": [6, 7],
+      "extra": [8, 9, 10, 11, 12]
+    }
+  },
+  "sovomedved": {
+    "source": "sovomedved_s1_scale0.5.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [6, 7],
+      "head": [4, 5],
+      "front": [9, 10],
+      "back": [8, 11, 12],
+      "tail": [0, 1],
+      "extra": [2, 3]
+    }
+  },
+  "sovosaurus": {
+    "source": "sovosaurus_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [7, 8, 9, 10],
+      "head": [1],
+      "front": [2, 3],
+      "back": [0, 6],
+      "tail": [4, 5]
+    }
+  },
+  "tricebrouk": {
+    "source": "tricebrouk_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [6, 12, 13],
+      "head": [10, 11],
+      "front": [4, 5],
+      "back": [2, 3],
+      "tail": [7, 8, 9],
+      "extra": [0, 1]
+    }
+  },
+  "tricemedved": {
+    "source": "tricemedved_s1_scale0.5.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [16, 17],
+      "head": [3, 5, 7, 12, 13],
+      "front": [8, 9, 14, 15],
+      "back": [1, 6, 10, 11],
+      "tail": [0, 2, 4]
+    }
+  },
+  "vlkodrak": {
+    "source": "vlkodrak_s1_scale1.0.glb",
+    "front": "-Z",
+    "slots": {
+      "torso": [10, 11],
+      "head": [2],
+      "front": [3, 4, 6, 7],
+      "back": [8, 9],
+      "tail": [5],
+      "extra": [0, 1]
+    }
+  },
+  "zralobot": {
+    "source": "zralobot_s1_scale1.0.glb",
+    "front": "-Z",
+    "slots": {
+      "torso": [0, 8, 13],
+      "head": [1],
+      "front": [5, 6, 7, 9],
+      "back": [10, 11, 12],
+      "tail": [2, 3, 4]
+    }
+  },
+  "zralotucnak": {
+    "source": "zralotucnak_s1_scale1.0.glb",
+    "front": "+X",
+    "slots": {
+      "torso": [6, 7],
+      "head": [4],
+      "front": [3, 5],
+      "back": [1, 2],
+      "tail": [0]
+    }
   }
 }
