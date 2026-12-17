@@ -428,13 +428,20 @@ Každý milník = samostatný commit(y), zelené `dart test`, `dart analyze`, `f
   předvádějí pohyby v revealu z klipů.
 
 **M4 – 3D pilot** (rozhodovací bod)
-- [ ] 2 figurky celou cestou §6.3 (`zralomedved`, `drakobot`)
+- [x] 2 figurky celou cestou §6.3 (`zralomedved`, `drakobot`), pak všech 28 (rozhodnutí níže)
 - [x] `build_figure.py`, `validate_glb`, 6 základních pohybů (pohyby v kódu `figure_moves.dart`, ne
   v Blenderu; postup v `app/README.md`)
 - [x] spike rendererů §6.4, `GlbFigure`: flutter_scene, 60 fps na macOS, iOS simulátoru i Android emulátoru, čísla v `app/README.md`
 - Hotovo, když: obě figurky běží v revealu na iOS, Androidu i macOS a je změřeno, kolik práce stojí
   jedna figurka. **Tady se rozhodne** mezi videem (M3b) a 3D: zůstat u klipů, převést všech 28 do 3D,
   nebo dát 3D jen vybraným figurkám.
+- **Rozhodnuto Olinem (M4): všech 28 figurek do 3D**, video zůstává jako záloha. Kde je model, ukazuje
+  reveal i sbírka 3D figurku místo videa. Stav: všech 28 `figure.glb` hotových a validních (13–24k
+  trojúhelníků, 0,6–1 MB, dohromady ~20 MB). Ověřeno v ladicí obrazovce modelů na iOS simulátoru
+  (piloty); reveal se 3D figurkou ve skutečné hře ještě projít na zařízení.
+- Cena jedné figurky: TRELLIS ~30 s a SAMPart3D ~24 min GPU na L40S (render ~40 s, trénink 22–25 min), přiřazení dílů ke slotům
+  5–10 min (návrh `suggest_rig.py` + kontrola náhledů, ručně opraveno asi u poloviny), sestavení
+  a validace vteřiny. Figurky nad 25k trojúhelníků projdou `decimate_parts.py` (2 z 28).
 
 **M5 – Výroba pohybů** podle rozhodnutí z M4 – figurky po vlnách (rod po rodu), celý pohybový slovník,
 částice živlů.
@@ -456,7 +463,7 @@ Plán s nimi počítá takhle; změna kteréhokoli je levná před M1, drahá po
 5. **Figurky stojí vzpřímeně** (dvounohý postoj) – lépe vyplní displej na výšku.
 6. **Kloubová figurka z pevných dílů** místo měkkého riggingu.
 7. **Jména mutantů** v `collection.json`.
-8. **Pohyby videem, nebo ve 3D** – neřeší se teď; rozhodnou piloty M3b a M4.
+8. **Pohyby videem, nebo ve 3D** – rozhodnuto v M4: 3D pro všech 28, video jako záloha.
 
 ## 9. Pracovní pravidla pro implementaci
 
