@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mutant_core/mutant_core.dart';
+import 'package:mutant/services/game_assets.dart';
 import 'package:mutant/ui/figure/figure_moves.dart';
 
 void main() {
@@ -52,5 +53,11 @@ void main() {
     final r = pose['Extra.R']!.rotation;
     expect(l.z, closeTo(-r.z, 1e-9));
     expect(l.z.abs(), greaterThan(0.01));
+  });
+
+  test('a figure has a 3D model only when its cooked GLB is bundled', () {
+    final art = ArtIndex(['assets/figures/drakobot/model/figure.glb']);
+    expect(art.model('drakobot'), 'assets/figures/drakobot/model/figure.glb');
+    expect(art.model('zralobot'), isNull);
   });
 }
