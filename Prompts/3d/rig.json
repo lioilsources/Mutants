@@ -164,5 +164,72 @@
       "tail": [0, 9],
       "extra": [1, 2, 3]
     }
+  },
+  "prarobot": {
+    "source": "prarobot_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [5, 15],
+      "head": [4, 6, 9, 13, 16, 17],
+      "front": [10, 11, 12, 14],
+      "back": [2, 3, 7, 8],
+      "tail": [0, 1]
+    }
+  },
+  "prazralok": {
+    "source": "prazralok_s1_scale0.5.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [7, 10, 11, 20, 21, 22, 24, 25, 26, 27, 28],
+      "head": [0, 1],
+      "front": [2, 3, 4, 5, 15, 16, 17, 23],
+      "back": [12, 13, 14, 18, 19],
+      "tail": [6, 8, 9]
+    }
+  },
+  "rexozelva": {
+    "source": "rexozelva_s1_scale1.0.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [2, 4],
+      "head": [3],
+      "front": [5, 6],
+      "back": [0, 1],
+      "tail": [7, 8, 9]
+    }
+  },
+  "robobrouk": {
+    "source": "robobrouk_s1_scale1.0_lite.glb",
+    "front": "+Z",
+    "slots": {
+      "torso": [9, 10],
+      "head": [1, 6],
+      "front": [0, 2],
+      "back": [3, 4, 5, 7],
+      "tail": [8]
+    }
+  },
+  "robosaurus": {
+    "source": "robosaurus_s1_scale1.0.glb",
+    "front": "-Z",
+    "slots": {
+      "torso": [1, 8, 11],
+      "head": [4],
+      "front": [5, 9, 10, 12],
+      "back": [6, 7],
+      "tail": [0, 2, 3]
+    }
+  },
+  "robotucnak": {
+    "source": "robotucnak_s1_scale1.0.glb",
+    "front": "-Z",
+    "slots": {
+      "torso": [9, 10, 11],
+      "head": [3],
+      "front": [2, 4],
+      "back": [5, 12, 13, 14, 15, 16],
+      "tail": [0, 1],
+      "extra": [6, 7, 8]
+    }
   }
 }
