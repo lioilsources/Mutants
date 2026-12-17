@@ -22,6 +22,12 @@ class ModelScreen extends StatefulWidget {
     'jelenobot',
     'jelenobrouk',
     'mouchopapousek',
+    'pavoudrak',
+    'pavoukobotnice',
+    'prachlupac',
+    'pradrak',
+    'prajester',
+    'praptak',
   ];
 
   static String modelPath(String mutantId) =>
