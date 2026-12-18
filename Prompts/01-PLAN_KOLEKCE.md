@@ -445,6 +445,10 @@ Každý milník = samostatný commit(y), zelené `dart test`, `dart analyze`, `f
 
 **M5 – Výroba pohybů** podle rozhodnutí z M4 – figurky po vlnách (rod po rodu), celý pohybový slovník,
 částice živlů.
+- [x] figurky: všech 28 hotových už v M4, vlny odpadly
+- [x] celý slovník §6.2 (30 pohybů) v `figure_moves.dart`, test na pokrytí `moves.json`
+- [x] částice živlu dílu v kroku 4 revealu i po ťuknutí na pohyb (`element_particles.dart`)
+- Zbývá projít pohyby očima na zařízení a doladit amplitudy u figurek s netypickými díly.
 
 **M6 – Dotažení** – aura pečeti a slizový lesk žolíka, zvuky pohybů, obrázek/video figurky ke sdílení.
 

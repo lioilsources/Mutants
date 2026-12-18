@@ -8,6 +8,7 @@ import '../../host/local_host.dart';
 import '../../services/bestiary_store.dart';
 import '../../services/game_assets.dart';
 import '../../theme.dart';
+import '../figure/element_particles.dart';
 import '../figure/figure_view.dart';
 import '../hand/card_face.dart';
 import '../hatch/creature_card.dart';
@@ -49,6 +50,11 @@ class _RevealOverlayState extends State<RevealOverlay>
   int _shownSlot = -1;
   double _dragTurn = 0;
 
+  /// The part whose move plays now and how many moves played so far; a new
+  /// count restarts the element particles.
+  Slot? _playing;
+  int _plays = 0;
+
   CreatureRecord get record => widget.record;
   bool get halfBaked => record.premature;
 
@@ -87,7 +93,7 @@ class _RevealOverlayState extends State<RevealOverlay>
     if (index >= Slot.values.length) return _enter(RevealPhase.free);
     final slot = Slot.values[index];
     setState(() => _shownSlot = index);
-    _figure.play(slot, _moveOf(slot));
+    _playPart(slot);
     _timer = Timer(
       const Duration(milliseconds: RevealOverlay.moveMs),
       () => _showSlot(index + 1),
@@ -95,6 +101,18 @@ class _RevealOverlayState extends State<RevealOverlay>
   }
 
   String _partOf(Slot slot) => widget.mutant.parts[slot]!;
+
+  /// Plays [slot]'s move with a burst of its part's element.
+  void _playPart(Slot slot) {
+    setState(() {
+      _playing = slot;
+      _plays++;
+    });
+    _figure.play(slot, _moveOf(slot));
+  }
+
+  ElementType? _elementOf(Slot slot) =>
+      widget.host.catalog[_partOf(slot)].element ?? record.element;
 
   String _moveOf(Slot slot) => GameAssets.instance.moveOf(_partOf(slot), slot);
 
@@ -238,17 +256,19 @@ class _RevealOverlayState extends State<RevealOverlay>
         child: figure,
       );
     }
-    final element = record.element;
+    final playing = _playing;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Stack(
           alignment: Alignment.center,
           children: [
-            if (_phase == RevealPhase.show && !halfBaked)
-              _Sparks(
-                key: ValueKey('sparks-$_shownSlot'),
-                color: MutantColors.element(element),
+            if (playing != null &&
+                !halfBaked &&
+                (_phase == RevealPhase.show || _phase == RevealPhase.free))
+              ElementParticles(
+                key: ValueKey('particles-$_plays'),
+                element: _elementOf(playing),
                 size: size,
               ),
             figure,
@@ -330,7 +350,7 @@ class _RevealOverlayState extends State<RevealOverlay>
                 for (final slot in Slot.values)
                   ActionChip(
                     label: Text(GameAssets.instance.moveLabel(_partOf(slot))),
-                    onPressed: () => _figure.play(slot, _moveOf(slot)),
+                    onPressed: () => _playPart(slot),
                   ),
               ],
             ),
@@ -421,63 +441,6 @@ class _CollectCards extends StatelessWidget {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-/// Element particles around the figure while a part shows its move.
-class _Sparks extends StatefulWidget {
-  const _Sparks({super.key, required this.color, required this.size});
-
-  final Color color;
-  final double size;
-
-  @override
-  State<_Sparks> createState() => _SparksState();
-}
-
-class _SparksState extends State<_Sparks> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..forward();
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (context, _) => SizedBox.square(
-        dimension: widget.size,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            for (var i = 0; i < 10; i++)
-              Transform.translate(
-                offset: Offset.fromDirection(
-                  i / 10 * 2 * math.pi,
-                  widget.size * (0.2 + 0.32 * _c.value),
-                ),
-                child: Opacity(
-                  opacity: 1 - _c.value,
-                  child: Container(
-                    width: 10,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: widget.color,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
       ),
     );
   }
