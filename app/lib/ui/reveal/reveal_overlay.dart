@@ -269,29 +269,36 @@ class _RevealOverlayState extends State<RevealOverlay>
       );
     }
     final playing = _playing;
-    final stage = Column(
-      mainAxisSize: MainAxisSize.min,
+    // The figure's feet sink into the pedestal top, so it stands on it
+    // instead of floating above it.
+    final pedestalHeight = Pedestal.heightFor(size * 0.8);
+    final sink = size * Pedestal.footSink;
+    final stage = Stack(
+      alignment: Alignment.bottomCenter,
       children: [
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            if (playing != null &&
-                !halfBaked &&
-                (_phase == RevealPhase.show || _phase == RevealPhase.free))
-              ElementParticles(
-                key: ValueKey('particles-$_plays'),
-                element: _elementOf(playing),
-                size: size,
-              ),
-            figure,
-          ],
-        ),
         if (_phase != RevealPhase.assemble)
           Pedestal(
             rarity: halfBaked ? null : record.rarity,
             width: size * 0.8,
             rim: halfBaked ? null : _sealElement,
           ),
+        Padding(
+          padding: EdgeInsets.only(bottom: pedestalHeight - sink),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (playing != null &&
+                  !halfBaked &&
+                  (_phase == RevealPhase.show || _phase == RevealPhase.free))
+                ElementParticles(
+                  key: ValueKey('particles-$_plays'),
+                  element: _elementOf(playing),
+                  size: size,
+                ),
+              figure,
+            ],
+          ),
+        ),
       ],
     );
     return RepaintBoundary(key: _stageKey, child: stage);
@@ -302,12 +309,20 @@ class _RevealOverlayState extends State<RevealOverlay>
     final origin = box == null
         ? null
         : box.localToGlobal(Offset.zero) & box.size;
-    await ShareFigure.share(
-      boundary: _stageKey,
-      name: record.name,
-      subtitle: widget.host.engine.names.rarityLabel(record.rarity),
-      origin: origin,
-    );
+    // Pose the figure facing front for a frame or two before the capture.
+    _figure.still.value = true;
+    try {
+      await WidgetsBinding.instance.endOfFrame;
+      await WidgetsBinding.instance.endOfFrame;
+      await ShareFigure.share(
+        boundary: _stageKey,
+        name: record.name,
+        subtitle: widget.host.engine.names.rarityLabel(record.rarity),
+        origin: origin,
+      );
+    } finally {
+      if (mounted) _figure.still.value = false;
+    }
   }
 
   Widget _caption(TextTheme text) {
@@ -509,6 +524,12 @@ class Pedestal extends StatelessWidget {
   /// Seal element: a glowing rim in its colour (PLAN-KOLEKCE §3.4).
   final ElementType? rim;
 
+  static double heightFor(double width) => width * 0.12;
+
+  /// How far a figure's feet sink into the pedestal top, as a share of the
+  /// figure size; 3D framing leaves a gap of about 4 % under the feet.
+  static const footSink = 0.045;
+
   static Color colorOf(Rarity? rarity) => switch (rarity) {
     null => const Color(0xFF8E87A3),
     Rarity.common => const Color(0xFFB9ACD9),
@@ -524,7 +545,7 @@ class Pedestal extends StatelessWidget {
     final color = colorOf(rarity);
     return Container(
       width: width,
-      height: width * 0.12,
+      height: heightFor(width),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.all(
           Radius.elliptical(width / 2, width * 0.06),

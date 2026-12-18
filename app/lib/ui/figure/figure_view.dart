@@ -40,6 +40,16 @@ class FigureController extends ChangeNotifier {
   }
 
   void cheer() => play(Slot.torso, 'cheer');
+
+  /// While true a 3D figure drops its move and stands still facing front,
+  /// e.g. for the share picture. Separate from [play] listeners on purpose.
+  final still = ValueNotifier<bool>(false);
+
+  @override
+  void dispose() {
+    still.dispose();
+    super.dispose();
+  }
 }
 
 /// The only place that knows how a figure is drawn (PLAN-KOLEKCE §5.3).

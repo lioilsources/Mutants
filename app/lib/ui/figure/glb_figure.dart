@@ -142,7 +142,12 @@ class _GlbFigureState extends State<GlbFigure> {
     widget.onFrame?.call(Duration(microseconds: (dt * 1e6).round()));
     final pivot = _pivot;
     if (pivot == null) return;
-    if (!_dragging) {
+    if (widget.controller?.still.value ?? false) {
+      // Posing for a picture: face front, no move.
+      _move = null;
+      _yaw = 0;
+      _spin = 0;
+    } else if (!_dragging) {
       // Fling decays, then a slow idle turn takes over.
       _spin *= math.pow(0.04, dt).toDouble();
       _yaw += (_spin + 0.35) * dt;

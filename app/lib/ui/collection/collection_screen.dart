@@ -266,22 +266,29 @@ class _ShelfDetailState extends State<ShelfDetail> {
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
             children: [
-              Center(
-                child: FigureView(
-                  mutant: mutant,
-                  catalog: engine.catalog,
-                  look: lookOf(shelf.state),
-                  controller: _figure,
-                  size: 260,
-                ),
-              ),
-              Center(
-                child: Pedestal(
-                  rarity: shelf.state == ShelfState.owned
-                      ? shelf.bestRarity
-                      : null,
-                  width: 220,
-                ),
+              // Feet sink into the pedestal top, as in the reveal.
+              Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  Pedestal(
+                    rarity: shelf.state == ShelfState.owned
+                        ? shelf.bestRarity
+                        : null,
+                    width: 220,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      bottom: Pedestal.heightFor(220) - 260 * Pedestal.footSink,
+                    ),
+                    child: FigureView(
+                      mutant: mutant,
+                      catalog: engine.catalog,
+                      look: lookOf(shelf.state),
+                      controller: _figure,
+                      size: 260,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               if (unknown)
