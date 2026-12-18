@@ -40,7 +40,8 @@ jobs:
       - name: Package as ZIP
         run: |
           cd "app/build/macos/Build/Products/Release"
-          zip -r "$OLDPWD/Mutants-${{ github.ref_name }}-macOS.zip" "mutant.app"
+          # PR refs (16/merge) contain a slash; tags do not.
+          zip -r "$OLDPWD/Mutants-${GITHUB_REF_NAME//\//-}-macOS.zip" "mutant.app"
 
       - name: Upload to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
