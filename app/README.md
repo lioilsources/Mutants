@@ -109,13 +109,18 @@ Nástroje potřebují Python s `trimesh numpy scipy pillow`, např. venv v `run/
 
 Pohyby nejsou zapečené klipy, ale kód (`lib/ui/figure/figure_moves.dart`). Jsou to rotace kolem kloubů,
 takže stejná sada jede na každé figurce. Odchylka od §6.3: místo Blenderu a `figure_actions.blend`,
-protože bez ručního riggingu není co zapékat. Pohyby: `idle`, `assemble`, `roar`, `puff`, `slash`,
-`hop`, `whip`, `flap`, `cheer`; neznámý pohyb spadne na základní pohyb slotu.
+protože bez ručního riggingu není co zapékat. Od M5 umí celý slovník z `moves.json` (30 pohybů)
+plus `idle`, `assemble` a `cheer`; pohyb, který v kódu chybí, spadne na základní pohyb slotu.
+Test hlídá, že každý pohyb ze slovníku má vlastní animaci a začíná i končí v klidové pozici.
+
+Při předvedení dílu v revealu vyletí částice živlu toho dílu (`lib/ui/figure/element_particles.dart`):
+oheň jiskry stoupají, voda cáká a padá, led padá vločkami, blesk zableskne, rostlina víří listy,
+kámen odhodí oblázky, stín vypouští obláčky. Kreslí je jeden `CustomPainter`, bez obrázků.
 
 ## Zatím chybí
 
-- Animace jsou základní: dosednutí karty do slotu, žádný let karty; pohyby figurky jsou zatím
-  posuny a natažení 2D obrázku (video M3b, 3D M4).
+- Animace stolu jsou základní: dosednutí karty do slotu, žádný let karty. Figurky bez 3D modelu
+  hýbou jen 2D obrázkem nebo videoklipy.
 - Haptika a zvuky.
 - Výstup Fáze 1: ladění na skutečném hraní a první test s dítětem.
 

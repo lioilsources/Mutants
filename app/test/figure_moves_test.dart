@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mutant_core/mutant_core.dart';
 import 'package:mutant/services/game_assets.dart';
@@ -12,10 +15,26 @@ void main() {
   });
 
   test('unknown moves fall back to the slot base move', () {
-    expect(FigureMoves.resolve(Slot.head, 'howl'), 'roar');
-    expect(FigureMoves.resolve(Slot.extra, 'hover'), 'flap');
+    expect(FigureMoves.resolve(Slot.head, 'nope'), 'roar');
+    expect(FigureMoves.resolve(Slot.extra, ''), 'flap');
     expect(FigureMoves.resolve(Slot.tail, 'whip'), 'whip');
     expect(FigureMoves.resolve(Slot.torso, 'cheer'), 'cheer');
+  });
+
+  test('every move of the vocabulary has its own motion', () {
+    final json =
+        jsonDecode(File('../mutant_core/assets/moves.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final moves = (json['moves'] as Map<String, dynamic>).keys.toList();
+    expect(moves, hasLength(30));
+    for (final move in moves) {
+      expect(FigureMoves.resolve(Slot.head, move), move);
+      final d = FigureMoves.duration(move);
+      final moving = [0.2, 0.35, 0.5, 0.65].any(
+        (f) => FigureMoves.pose(move, d * f).values.any((j) => !j.isRest),
+      );
+      expect(moving, isTrue, reason: move);
+    }
   });
 
   test('moves start and end at rest, so they chain without jumps', () {
