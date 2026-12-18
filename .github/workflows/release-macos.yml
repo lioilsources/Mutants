@@ -4,6 +4,10 @@ on:
   push:
     tags:
       - 'v*'
+  # Build-only check when this workflow changes; nothing is released.
+  pull_request:
+    paths:
+      - .github/workflows/release-macos.yml
 
 permissions:
   contents: write
@@ -11,7 +15,8 @@ permissions:
 jobs:
   build-macos:
     name: Build & Release macOS
-    runs-on: macos-15
+    # macos-26: its Swift compiles video_player_avfoundation 2.12+ (same runner as iOS).
+    runs-on: macos-26
 
     steps:
       - name: Checkout
@@ -28,20 +33,21 @@ jobs:
         working-directory: app
         run: flutter pub get
 
-      - name: Build macOS (debug)
+      - name: Build macOS (release)
         working-directory: app
-        run: flutter build macos --debug
+        run: flutter build macos --release
 
       - name: Package as ZIP
         run: |
-          cd "app/build/macos/Build/Products/Debug"
+          cd "app/build/macos/Build/Products/Release"
           zip -r "$OLDPWD/Mutants-${{ github.ref_name }}-macOS.zip" "mutant.app"
 
       - name: Upload to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: Mutants-${{ github.ref_name }}-macOS.zip
           name: Mutants ${{ github.ref_name }}
           tag_name: ${{ github.ref_name }}
           draft: false
-          prerelease: true
+          prerelease: ${{ contains(github.ref_name, 'alpha') || contains(github.ref_name, 'beta') || contains(github.ref_name, 'rc') }}

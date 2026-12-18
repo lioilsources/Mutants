@@ -15,7 +15,7 @@ v `mutant_core/`.
   (odchylka od golden), debug build Android a iOS.
 - `release-ios.yml` – na tag `v*`: podepsaný build a upload do TestFlightu.
 - `release-android.yml` – na tag `v*`: podepsaný APK/AAB do Firebase App Distribution a GitHub Release.
-- `release-macos.yml` – na tag `v*`: nepodepsaný ZIP do GitHub Release.
+- `release-macos.yml` – na tag `v*`: release build (runner macos-26), nepodepsaný ZIP do GitHub Release. Při změně workflow ho PR jen sestaví, nic nevydá.
 
 Tag a vydání verze řeší skill `release-flutter`.
 
