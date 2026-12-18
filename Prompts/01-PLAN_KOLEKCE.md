@@ -451,6 +451,11 @@ Každý milník = samostatný commit(y), zelené `dart test`, `dart analyze`, `f
 - Zbývá projít pohyby očima na zařízení a doladit amplitudy u figurek s netypickými díly.
 
 **M6 – Dotažení** – aura pečeti a slizový lesk žolíka, zvuky pohybů, obrázek/video figurky ke sdílení.
+- [x] aura pečeti: záře a kroužící jiskry v barvě živlu pečeti za figurkou, svítící lem podstavce
+- [x] slizový lesk: zelený odlesk přejíždí po figurce a kape z ní sliz (silnější se dvěma žolíky)
+- [x] sdílení obrázku: tlačítko v revealu, karta 1080×1350 s figurkou, jménem a raritou (`share_plus`)
+- [ ] zvuky pohybů – podle Olina (M6) zatím vynechané
+- [ ] video figurky ke sdílení – zatím jen obrázek
 
 Fáze 3 (síť) a 4 (expedice) z původního plánu se nemění a jdou až potom.
 

@@ -6,9 +6,11 @@ import 'package:mutant_core/mutant_core.dart';
 
 import '../../host/local_host.dart';
 import '../../services/bestiary_store.dart';
+import '../../services/share_figure.dart';
 import '../../services/game_assets.dart';
 import '../../theme.dart';
 import '../figure/element_particles.dart';
+import '../figure/figure_effects.dart';
 import '../figure/figure_view.dart';
 import '../hand/card_face.dart';
 import '../hatch/creature_card.dart';
@@ -54,6 +56,14 @@ class _RevealOverlayState extends State<RevealOverlay>
   /// count restarts the element particles.
   Slot? _playing;
   int _plays = 0;
+
+  /// The figure on its pedestal, captured for sharing.
+  final _stageKey = GlobalKey();
+
+  ElementType? get _sealElement => switch (record.seal) {
+    final id? => widget.host.catalog[id].element,
+    null => null,
+  };
 
   CreatureRecord get record => widget.record;
   bool get halfBaked => record.premature;
@@ -218,6 +228,8 @@ class _RevealOverlayState extends State<RevealOverlay>
       controller: _figure,
       size: size,
       startWith: 'assemble',
+      sealElement: halfBaked ? null : _sealElement,
+      slime: halfBaked ? 0 : record.wildSlots.length,
     );
     // A 3D figure turns and takes drags itself; only scale and fade here.
     final is3d = FigureView.uses3d(widget.mutant.id, _figure, look);
@@ -257,7 +269,7 @@ class _RevealOverlayState extends State<RevealOverlay>
       );
     }
     final playing = _playing;
-    return Column(
+    final stage = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Stack(
@@ -275,8 +287,26 @@ class _RevealOverlayState extends State<RevealOverlay>
           ],
         ),
         if (_phase != RevealPhase.assemble)
-          Pedestal(rarity: halfBaked ? null : record.rarity, width: size * 0.8),
+          Pedestal(
+            rarity: halfBaked ? null : record.rarity,
+            width: size * 0.8,
+            rim: halfBaked ? null : _sealElement,
+          ),
       ],
+    );
+    return RepaintBoundary(key: _stageKey, child: stage);
+  }
+
+  Future<void> _share(BuildContext button) async {
+    final box = button.findRenderObject() as RenderBox?;
+    final origin = box == null
+        ? null
+        : box.localToGlobal(Offset.zero) & box.size;
+    await ShareFigure.share(
+      boundary: _stageKey,
+      name: record.name,
+      subtitle: widget.host.engine.names.rarityLabel(record.rarity),
+      origin: origin,
     );
   }
 
@@ -323,6 +353,11 @@ class _RevealOverlayState extends State<RevealOverlay>
                       ),
                     ],
                   ),
+                if (record.wildSlots.isNotEmpty && !halfBaked)
+                  Text(
+                    'Slizový lesk: postavený s mutagenem',
+                    style: text.bodySmall?.copyWith(color: SlimeGloss.slime),
+                  ),
                 const SizedBox(height: 4),
                 Text(
                   'Tvůrci: ${record.creators.map((c) => c.name).join(', ')}',
@@ -366,7 +401,20 @@ class _RevealOverlayState extends State<RevealOverlay>
                   child: const Text('Přejmenovat'),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 8),
+              if (!halfBaked)
+                Builder(
+                  builder: (button) => IconButton.outlined(
+                    key: const ValueKey('share-figure'),
+                    tooltip: 'Sdílet obrázek',
+                    onPressed: () => _share(button),
+                    style: IconButton.styleFrom(
+                      minimumSize: const Size(52, 52),
+                    ),
+                    icon: const Icon(Icons.ios_share),
+                  ),
+                ),
+              const SizedBox(width: 8),
               Expanded(
                 child: FilledButton(
                   onPressed: widget.host.acknowledgeHatch,
@@ -448,10 +496,18 @@ class _CollectCards extends StatelessWidget {
 
 /// Podstavec: its colour is the rarity; null = unpainted grey.
 class Pedestal extends StatelessWidget {
-  const Pedestal({super.key, required this.rarity, required this.width});
+  const Pedestal({
+    super.key,
+    required this.rarity,
+    required this.width,
+    this.rim,
+  });
 
   final Rarity? rarity;
   final double width;
+
+  /// Seal element: a glowing rim in its colour (PLAN-KOLEKCE §3.4).
+  final ElementType? rim;
 
   static Color colorOf(Rarity? rarity) => switch (rarity) {
     null => const Color(0xFF8E87A3),
@@ -478,6 +534,20 @@ class Pedestal extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: [color, Color.lerp(color, MutantColors.ink, 0.5)!],
         ),
+        border: rim == null
+            ? null
+            : Border.all(
+                color: MutantColors.element(rim),
+                width: math.max(2, width * 0.015),
+              ),
+        boxShadow: rim == null
+            ? null
+            : [
+                BoxShadow(
+                  color: MutantColors.element(rim).withValues(alpha: 0.6),
+                  blurRadius: width * 0.06,
+                ),
+              ],
       ),
     );
   }
