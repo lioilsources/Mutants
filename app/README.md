@@ -117,6 +117,12 @@ Při předvedení dílu v revealu vyletí částice živlu toho dílu (`lib/ui/f
 oheň jiskry stoupají, voda cáká a padá, led padá vločkami, blesk zableskne, rostlina víří listy,
 kámen odhodí oblázky, stín vypouští obláčky. Kreslí je jeden `CustomPainter`, bez obrázků.
 
+Figurka s pečetí má za sebou auru v barvě živlu pečeti a podstavec dostane svítící lem. Figurka
+postavená se žolíkem (mutagenem) má slizový lesk: zelený odlesk přes figurku (`ShaderMask`)
+a kapky slizu. Obojí je v `lib/ui/figure/figure_effects.dart`, zapíná se parametry `FigureView`.
+Tlačítko sdílení v revealu vyfotí figurku na podstavci a pošle kartu 1080×1350 přes `share_plus`
+(`lib/services/share_figure.dart`).
+
 ## Zatím chybí
 
 - Animace stolu jsou základní: dosednutí karty do slotu, žádný let karty. Figurky bez 3D modelu

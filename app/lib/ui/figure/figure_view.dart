@@ -6,6 +6,7 @@ import 'package:mutant_core/mutant_core.dart';
 import '../../services/game_assets.dart';
 import '../../theme.dart';
 import 'clip_figure.dart';
+import 'figure_effects.dart';
 import 'glb_figure.dart';
 
 enum FigureLook {
@@ -54,6 +55,7 @@ class FigureView extends StatelessWidget {
     this.controller,
     this.size = 240,
     this.sealElement,
+    this.slime = 0,
     this.startWith,
   });
 
@@ -62,7 +64,12 @@ class FigureView extends StatelessWidget {
   final FigureLook look;
   final FigureController? controller;
   final double size;
+
+  /// Element of the seal on the torso: an aura around the figure (§3.4).
   final ElementType? sealElement;
+
+  /// Number of wildcard slots: a slime gloss over the figure (§3.3).
+  final int slime;
 
   /// Clip a video figure plays once before idling, e.g. `assemble`.
   final String? startWith;
@@ -111,6 +118,20 @@ class FigureView extends StatelessWidget {
         startWith: startWith,
         fallback: figure,
       );
+    }
+    if (look == FigureLook.painted) {
+      if (slime > 0) {
+        figure = SlimeGloss(strength: slime, size: size, child: figure);
+      }
+      if (sealElement case final element?) {
+        figure = Stack(
+          alignment: Alignment.center,
+          children: [
+            SealAura(element: element, size: size),
+            figure,
+          ],
+        );
+      }
     }
     figure = switch (look) {
       FigureLook.painted => figure,
