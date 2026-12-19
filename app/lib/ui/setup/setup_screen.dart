@@ -6,6 +6,7 @@ import '../../services/bestiary_store.dart';
 import '../../theme.dart';
 import '../bestiary/bestiary_screen.dart';
 import '../collection/collection_screen.dart';
+import '../parents/parents_screen.dart';
 import '../table/table_screen.dart';
 
 class SetupScreen extends StatefulWidget {
@@ -60,7 +61,17 @@ class _SetupScreenState extends State<SetupScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
               children: [
-                Text('Mutant', style: text.displaySmall),
+                Row(
+                  children: [
+                    Expanded(child: Text('Mutant', style: text.displaySmall)),
+                    IconButton(
+                      key: const ValueKey('parents-zone'),
+                      tooltip: 'Pro rodiče',
+                      onPressed: () => openParentsZone(context),
+                      icon: const Icon(Icons.lock_outline_rounded),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 8),
                 Text(
                   'Házejte spolu části zvířat do kotlíku a vylíhněte nového tvora.',

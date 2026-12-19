@@ -1,7 +1,7 @@
 name: mutant
 description: "Mutant – kooperativní karetní hra pro děti (Fáze 1)"
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+1
 
 environment:
   sdk: ^3.10.0
@@ -13,6 +13,11 @@ dependencies:
   hooks: ^2.2.0
   mutant_core:
     path: ../mutant_core
+  # Shared review rules of ol1n apps (kids: store link from the parent zone).
+  ol1n_liveops:
+    git:
+      url: https://github.com/lioilsources/ol1n_liveops.git
+      ref: v0.1.0
   # Bestiary JSON lives in the app documents directory.
   path_provider: ^2.1.5
   share_plus: ^13.3.1
