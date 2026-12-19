@@ -124,7 +124,9 @@ class _SlimeGlossState extends State<SlimeGloss>
 
   @override
   Widget build(BuildContext context) {
-    final alpha = widget.strength >= 2 ? 0.55 : 0.4;
+    // A thin glint: a wide or strong band washes the whole figure into a
+    // flat see-through green.
+    final alpha = widget.strength >= 2 ? 0.3 : 0.22;
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -140,12 +142,14 @@ class _SlimeGlossState extends State<SlimeGloss>
                 begin: Alignment(x - 0.5, -1),
                 end: Alignment(x + 0.5, 1),
                 colors: [
-                  SlimeGloss.slime.withValues(alpha: 0.12),
+                  SlimeGloss.slime.withValues(alpha: 0.06),
+                  SlimeGloss.slime.withValues(alpha: 0.06),
                   SlimeGloss.slime.withValues(alpha: alpha),
                   Colors.white.withValues(alpha: alpha),
-                  SlimeGloss.slime.withValues(alpha: 0.12),
+                  SlimeGloss.slime.withValues(alpha: 0.06),
+                  SlimeGloss.slime.withValues(alpha: 0.06),
                 ],
-                stops: const [0, 0.45, 0.5, 1],
+                stops: const [0, 0.4, 0.47, 0.53, 0.6, 1],
               ).createShader(rect);
             },
             child: child,
