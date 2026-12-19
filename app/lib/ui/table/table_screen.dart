@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:mutant_core/mutant_core.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 
 import '../../debug/debug_panel.dart';
 import '../../host/local_host.dart';
 import '../../host/seat.dart';
 import '../../launch_options.dart';
 import '../../services/bestiary_store.dart';
+import '../../services/liveops.dart';
 import '../bestiary/bestiary_screen.dart';
 import '../collection/collection_screen.dart';
 import '../hand/hand_area.dart';
@@ -63,7 +65,10 @@ class _TableScreenState extends State<TableScreen> {
       seats: widget.seats,
       rules: widget.rules,
       takenNames: widget.store.bestiary.names,
-      onHatched: widget.store.add,
+      onHatched: (record) {
+        widget.store.add(record);
+        Ol1nLiveOps.coreAction(kCoreAction);
+      },
       speed: LaunchOptions.speed,
     )..autoFollow = widget.demo;
     _events = host.events.listen(_onEvent);

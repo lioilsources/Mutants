@@ -123,6 +123,16 @@ a kapky slizu. Obojí je v `lib/ui/figure/figure_effects.dart`, zapíná se para
 Tlačítko sdílení v revealu vyfotí figurku na podstavci a pošle kartu 1080×1350 přes `share_plus`
 (`lib/services/share_figure.dart`).
 
+## Pro rodiče a hodnocení
+
+Zámek vpravo nahoře na úvodní obrazovce otevře rodičovskou bránu (násobení
+6–9 × 6–9) a za ní obrazovku „Pro rodiče“ s řádkem „Ohodnotit appku“, který
+otevře stránku hry v obchodě. Pravidla hodnocení drží balíček `ol1n_liveops`
+(`lib/services/liveops.dart`, `kids: true`): dítěti se nikdy neukáže
+automatický dialog, nic se neměří a stav zůstává v zařízení
+(`liveops.json` v dokumentech appky). Vylíhnutí mutanta se počítá jako hlavní
+akce (`mutant_hatched`).
+
 ## Zatím chybí
 
 - Animace stolu jsou základní: dosednutí karty do slotu, žádný let karty. Figurky bez 3D modelu
