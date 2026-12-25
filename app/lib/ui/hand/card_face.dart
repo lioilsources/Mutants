@@ -81,6 +81,9 @@ class CardFace extends StatelessWidget {
           children: [
             Text(
               catalog.label('slot', def.slot!),
+              // One line: a wrapped label overflowed the card's column.
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: fredoka(
                 width * 0.13,
                 600,

@@ -5,7 +5,7 @@ import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Kept equal to `version` in pubspec.yaml (checked by a test).
-const kAppVersion = '0.2.0';
+const kAppVersion = '0.2.1';
 
 /// Numeric App Store id (`apple_id` in StoreMetrics `apps.yaml`).
 const kAppStoreId = '6841283545';

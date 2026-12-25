@@ -1,7 +1,7 @@
 name: mutant
 description: "Mutant – kooperativní karetní hra pro děti (Fáze 1)"
 publish_to: 'none'
-version: 0.2.0+1
+version: 0.2.1+1
 
 environment:
   sdk: ^3.10.0
