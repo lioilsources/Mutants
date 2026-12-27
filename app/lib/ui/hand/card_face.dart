@@ -105,7 +105,7 @@ class CardFace extends StatelessWidget {
               def.name,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: fredoka(width * 0.15, 600, color: on, height: 1.1),
+              style: nameStyle(def.name, width, on),
             ),
             if (def.tags.isNotEmpty)
               Padding(
@@ -126,4 +126,24 @@ class CardFace extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Name style for a card [width]: shrinks the font until the longest word
+/// fits the inner width, so a long word („ankylosaura“) wraps between words
+/// instead of breaking in the middle.
+TextStyle nameStyle(String name, double width, Color color) {
+  final base = fredoka(width * 0.15, 600, color: color, height: 1.1);
+  final inner = width * (1 - 2 * 0.08);
+  var widest = 0.0;
+  for (final word in name.split(RegExp(r'\s+'))) {
+    final painter = TextPainter(
+      text: TextSpan(text: word, style: base),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    )..layout();
+    if (painter.width > widest) widest = painter.width;
+    painter.dispose();
+  }
+  if (widest <= inner) return base;
+  return base.copyWith(fontSize: base.fontSize! * inner / widest * 0.98);
 }
