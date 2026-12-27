@@ -200,22 +200,32 @@ class _SlotTile extends StatelessWidget {
           ),
         ),
         alignment: Alignment.center,
-        child: missing == null
-            ? Text(
-                label,
-                style: fredoka(
-                  14,
-                  600,
-                  color: wanted ? MutantColors.hint : MutantColors.mist,
+        // Scale down instead of wrapping past the tile: a long part name
+        // used to spill over the neighbouring text.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: missing == null
+              ? Text(
+                  label,
+                  maxLines: 1,
+                  style: fredoka(
+                    14,
+                    600,
+                    color: wanted ? MutantColors.hint : MutantColors.mist,
+                  ),
+                )
+              : Text(
+                  'Chybí:\n${host.catalog[missing].name}',
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  style: fredoka(
+                    12,
+                    600,
+                    color: MutantColors.hint,
+                    height: 1.1,
+                  ),
                 ),
-              )
-            : Text(
-                'Chybí:\n${host.catalog[missing].name}',
-                textAlign: TextAlign.center,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: fredoka(12, 600, color: MutantColors.hint, height: 1.1),
-              ),
+        ),
       );
     } else {
       final defs = [
@@ -281,7 +291,9 @@ class _SlotTile extends StatelessWidget {
         child: child,
       ),
       child: KeyedSubtree(
-        key: ValueKey(fill?.cards.join(',') ?? 'empty-$missingCard'),
+        // Empty tiles share one key: swapping the label for „Chybí: …" must not
+        // cross-fade two texts on top of each other.
+        key: ValueKey(fill?.cards.join(',') ?? 'empty'),
         child: child,
       ),
     );

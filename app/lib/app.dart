@@ -11,6 +11,7 @@ import 'ui/bestiary/bestiary_screen.dart';
 import 'ui/collection/collection_screen.dart';
 import 'ui/setup/setup_screen.dart';
 import 'ui/table/table_screen.dart';
+import 'ui/widgets/tablet_scale.dart';
 
 class MutantApp extends StatelessWidget {
   const MutantApp({super.key, required this.engine, required this.store});
@@ -25,6 +26,7 @@ class MutantApp extends StatelessWidget {
       title: 'Mutant',
       debugShowCheckedModeBanner: false,
       theme: buildMutantTheme(),
+      builder: (context, child) => TabletScale(child: child!),
       home: switch (screen) {
         'bestiary' when engine.collection == null => BestiaryScreen(
           store: store,
