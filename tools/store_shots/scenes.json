@@ -1,10 +1,10 @@
 {
   "scenes": [
     {"n": "01", "iphone": "iphone/01-table-1", "ipad": "ipad/01-table-4", "cs": "Skládej mutanty z karet", "en": "Build mutants from cards"},
-    {"n": "02", "iphone": "iphone/02-reveal-3-14000", "ipad": "ipad/02-reveal-1-14000", "cs": "Odhal jeho 3D figurku", "en": "Reveal its 3D figure"},
+    {"n": "02", "iphone": "iphone/02-reveal-3-14000", "ipad": "ipad/05-seal-2-14000", "cs": "Odhal jeho 3D figurku", "en": "Reveal its 3D figure"},
     {"n": "03", "iphone": "iphone2/03-collection", "ipad": "ipad/03-collection", "cs": "Posbírej všech 28", "en": "Collect all 28"},
-    {"n": "04", "iphone": "iphone3/04-moves-mouchopapousek-2", "ipad": "ipad/04-moves-prachlupac-2", "cs": "Každý tvor má pohyby", "en": "Every creature can move"},
-    {"n": "05", "iphone": "iphone2/05-seal-4-14000", "ipad": "ipad/05-seal-2-14000", "cs": "Vzácné pečeti a sliz", "en": "Rare seals and slime"},
+    {"n": "04", "iphone": "iphone3/04-moves-mouchopapousek-2", "ipad": "ipad/02-reveal-1-8100", "cs": "Každý tvor má pohyby", "en": "Every creature can move"},
+    {"n": "05", "iphone": "iphone2/05-seal-4-14000", "ipad": "ipad/05-seal-3-14000", "cs": "Vzácné pečeti a sliz", "en": "Rare seals and slime"},
     {"n": "06", "iphone": "iphone2/06-setup", "ipad": "ipad/06-setup", "cs": "Hraj s kamarády-boty", "en": "Play with bot friends"}
   ],
   "feature": {"title": "Mutant", "figures": ["sovodrak", "drakobot", "zralomedved", "pavoukobotnice"]}

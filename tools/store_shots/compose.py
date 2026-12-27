@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Store images from raw simulator screenshots (tools/store_shots/shoot.sh).
 
-    python3 tools/store_shots/compose.py <raw-dir>
+    python3 tools/store_shots/compose.py <raw-dir> [--only <target>[:<scene>,...]] ...
+
+With --only, just those sets (e.g. `--only ios-ipad --only ios-iphone:04`)
+are written and the feature graphic is left alone.
 
 Writes store/screenshots/{ios-iphone,ios-ipad,android-phone}/{cs,en}/01..06.png
 (caption on top, the screenshot below, on the app's night-lab colours) and
@@ -239,18 +242,35 @@ def feature(cfg):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    if not args or args[0].startswith("-"):
         sys.exit(__doc__)
-    raw = Path(sys.argv[1])
+    raw = Path(args[0])
+    only = {}  # target -> set of scene numbers, or None for all scenes
+    rest = args[1:]
+    while rest:
+        if rest[0] != "--only" or len(rest) < 2:
+            sys.exit(__doc__)
+        name, _, scenes = rest[1].partition(":")
+        if name not in TARGETS:
+            sys.exit(f"unknown target {name}; one of {', '.join(TARGETS)}")
+        only[name] = set(scenes.split(",")) if scenes else None
+        rest = rest[2:]
     cfg = json.loads((HERE / "scenes.json").read_text(encoding="utf-8"))
     for name, target in TARGETS.items():
+        if only and name not in only:
+            continue
         for scene in cfg["scenes"]:
+            if only.get(name) and scene["n"] not in only[name]:
+                continue
             src = raw / f"{scene[target['raw']]}.png"
             for lang in ("cs", "en"):
                 out = ROOT / "store" / "screenshots" / name / lang / f"{scene['n']}.png"
                 out.parent.mkdir(parents=True, exist_ok=True)
                 compose(src, scene[lang], target).save(out, optimize=True)
                 print(out.relative_to(ROOT))
+    if only:
+        return
     out = ROOT / "store" / "graphics" / "feature.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     feature(cfg["feature"]).save(out, optimize=True)

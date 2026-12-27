@@ -19,6 +19,7 @@ import 'package:mutant/services/game_assets.dart';
 import 'package:mutant/theme.dart';
 import 'package:mutant/ui/collection/collection_screen.dart';
 import 'package:mutant/ui/table/table_screen.dart';
+import 'package:mutant/ui/widgets/tablet_scale.dart';
 import 'package:mutant_core/mutant_core.dart';
 
 /// Hatched creatures to wait for before the collection is shot.
@@ -50,6 +51,8 @@ void main() {
       MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: buildMutantTheme(),
+        // As in MutantApp: tablets get the scaled phone layout.
+        builder: (context, child) => TabletScale(child: child!),
         home: TableScreen(
           engine: engine,
           store: store,
@@ -68,6 +71,8 @@ void main() {
       MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: buildMutantTheme(),
+        // As in MutantApp: tablets get the scaled phone layout.
+        builder: (context, child) => TabletScale(child: child!),
         home: CollectionScreen(store: store, engine: engine),
       ),
     );
@@ -163,8 +168,9 @@ Future<void> _playGame(GameHost host) async {
     if (!special && plainReveals >= 4) continue;
     if (special && specialReveals >= 4) continue;
     final t = DateTime.now().difference(revealStart).inMilliseconds;
-    // Collect + assemble + turn take 5 s, then each part plays a move.
-    for (final at in [6000, 7400, 8800, 10200, 14000]) {
+    // Collect + assemble + turn take 5 s, then each part plays a move
+    // (the in-between times catch a move with its caption for 04).
+    for (final at in [6000, 6700, 7400, 8100, 8800, 9500, 10200, 14000]) {
       if (t >= at && revealShots.add(at)) {
         _print('SHOT $kind-$n-$at');
         if (at == 14000) {
