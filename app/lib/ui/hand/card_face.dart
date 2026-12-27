@@ -133,7 +133,9 @@ class CardFace extends StatelessWidget {
 /// instead of breaking in the middle.
 TextStyle nameStyle(String name, double width, Color color) {
   final base = fredoka(width * 0.15, 600, color: color, height: 1.1);
-  final inner = width * (1 - 2 * 0.08);
+  // Padding plus the glow border, which narrows the content when the card
+  // is highlighted; measured for the narrower case so the size never jumps.
+  final inner = width * (1 - 2 * (0.08 + 0.035));
   var widest = 0.0;
   for (final word in name.split(RegExp(r'\s+'))) {
     final painter = TextPainter(
@@ -145,5 +147,5 @@ TextStyle nameStyle(String name, double width, Color color) {
     painter.dispose();
   }
   if (widest <= inner) return base;
-  return base.copyWith(fontSize: base.fontSize! * inner / widest * 0.98);
+  return base.copyWith(fontSize: base.fontSize! * inner / widest * 0.95);
 }
