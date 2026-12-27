@@ -20,6 +20,6 @@ void main() {
   test('a long word shrinks until it fits the card', () {
     final style = nameStyle('Palice ankylosaura', 100, Colors.white);
     expect(style.fontSize, lessThan(15));
-    expect(wordWidth('ankylosaura', style), lessThanOrEqualTo(84));
+    expect(wordWidth('ankylosaura', style), lessThanOrEqualTo(77));
   });
 }
