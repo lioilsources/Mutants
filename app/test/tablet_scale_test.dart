@@ -5,9 +5,15 @@ import 'package:mutant/ui/widgets/tablet_scale.dart';
 void main() {
   test('phones keep scale 1, tablets scale up to the cap', () {
     expect(TabletScale.scaleFor(const Size(402, 874)), 1.0);
+    expect(TabletScale.scaleFor(const Size(440, 956)), 1.0);
+    expect(TabletScale.scaleFor(const Size(599, 900)), 1.0);
     expect(TabletScale.scaleFor(const Size(744, 1133)), TabletScale.maxScale);
     expect(TabletScale.scaleFor(const Size(1032, 1376)), TabletScale.maxScale);
     expect(TabletScale.scaleFor(const Size(645, 860)), closeTo(1.5, 0.001));
+    expect(
+      TabletScale.scaleFor(const Size(600, 900)),
+      closeTo(600 / 430, 0.001),
+    );
   });
 
   testWidgets('tablet sees a phone-sized layout and taps still land', (

@@ -195,6 +195,9 @@ class _GlbFigureState extends State<GlbFigure> {
           _scene,
           camera: _camera,
           onTick: _tick,
+          // MediaQuery, not the view: TabletScale raises the ratio so the
+          // scaled-up figure renders at full resolution on tablets.
+          pixelRatio: MediaQuery.devicePixelRatioOf(context),
           // Compile shaders before the first visible frame (0.1–0.35 s).
           warmUp: true,
           errorBuilder: (context, error, retry) => widget.fallback,
