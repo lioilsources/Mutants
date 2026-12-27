@@ -59,15 +59,20 @@ class _ClipFigureState extends State<ClipFigure> {
           videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
         );
         _players[name] = player;
-        player.initialize().then((_) {
-          if (_disposed) return;
-          player.setVolume(0);
-          if (_current == null &&
-              name == (widget.startWith ?? 'idle') &&
-              player.value.isInitialized) {
-            _switchTo(name);
-          }
-        });
+        player.initialize().then(
+          (_) {
+            if (_disposed) return;
+            player.setVolume(0);
+            if (_current == null &&
+                name == (widget.startWith ?? 'idle') &&
+                player.value.isInitialized) {
+              _switchTo(name);
+            }
+          },
+          // Disposed before the clip loaded (e.g. the 3D model replaced this
+          // fallback): the player is gone, nothing to show.
+          onError: (Object _) {},
+        );
       }
     }
   }
