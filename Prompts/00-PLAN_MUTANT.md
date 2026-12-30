@@ -3,7 +3,7 @@
 ## 1. Cíl
 Kooperativní mobilní karetní hra pro děti. Hráči zároveň házejí karty s částmi zvířat do kotlíku
 uprostřed, ze kterého roste nový tvor (mutant). Rychlost a spolupráce = hezčí a vzácnější mutant.
-Hotový mutant se ukládá do **bestiáře**. Lokální multiplayer přes MultipeerConnectivity, lobby.
+Hotový mutant se ukládá do **bestiáře**. Lokální multiplayer mezi telefony bez účtů a serverů, lobby (viz [`05-PLAN_SIT.md`](05-PLAN_SIT.md)).
 
 Sdílí technický základ s hrou Fuse (viz PLAN Fuse) → společný package `cardkit`.
 
@@ -183,7 +183,8 @@ odhaduje a animuje optimisticky; deterministický seed + log commandů.
 uzavřená sbírka 28 mutantů, odmítání nepasujících karet a hotové (3D) figurky. Tím se mění i pravidla
 z §2–4 (fúze, Mutace, rarita, jména) – platí popis v novém plánu.
 
-**Fáze 3 – síť** (z cardkit, stejně jako Fuse) + sdílení bestiáře
+**Fáze 3 – síť** → [`05-PLAN_SIT.md`](05-PLAN_SIT.md): hra mezi telefony na stejné Wi-Fi (iOS i Android), bez účtů
+a serverů, mezi zařízeními Apple navíc MultipeerConnectivity i bez společné Wi-Fi.
 
 **Fáze 4 – expedice, zvuky, onboarding**
 
